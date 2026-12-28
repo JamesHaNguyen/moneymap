@@ -31,3 +31,8 @@ replay_pid*
 *.trace.db
 *.log
 backend/data/
+
+#ml-service files
+.venv/
+__pycache__/
+*.pyc
