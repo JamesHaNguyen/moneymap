@@ -1,7 +1,6 @@
 package com.moneymap.controller;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,10 +24,10 @@ public class AnomalyController {
     }
 
     @PostMapping("/anomalies/detect")
-    public Map<String, Integer> detect() {
-        return Map.of("alertsCreated", service.detect());
+    public AnomalyService.DetectionResult detect() {
+        return service.detect();
     }
-
+    
     @GetMapping("/alerts")
     public List<AlertView> list() {
         return alerts.findAll();

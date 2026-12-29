@@ -2,9 +2,11 @@ package com.moneymap.repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.moneymap.model.AlertView;
 
@@ -17,10 +19,10 @@ public class AlertRepository {
         this.jdbc = jdbc;
     }
 
-    public void deleteByMethod(String method) {
-        jdbc.sql("DELETE FROM alerts WHERE method = :method")
-                .param("method", method)
-                .update();
+    @Transactional
+    public void replaceAll(String method, Map<Long, Double> scores) {
+        jdbc.sql("DELETE FROM alerts").update();
+        scores.forEach((transactionId, score) -> insert(transactionId, score, method));
     }
 
     public void insert(long transactionId, double score, String method) {
